@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Post internships, browse openings and submit applications with InternLane.">
+  <title>InternLane | Internship Listing and Application Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a21 21 0 0 0 18 0m-9 0v3"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4Z"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#browse"><span class="brand-icon"><svg class="icon"><use href="#icon-briefcase"/></svg></span>Intern<span>Lane</span></a>
+      <nav class="applicant-nav" id="applicant-nav" aria-label="Applicant navigation">
+        <a href="#browse" aria-current="page">Browse internships</a>
+        <a href="#saved"><svg class="icon"><use href="#icon-bookmark"/></svg>Saved</a>
+        <a href="#applications">My applications</a>
+      </nav>
+      <nav class="panel-switch" aria-label="Portal panels">
+        <a href="#browse" id="applicant-link" aria-current="true">Applicant panel</a>
+        <a href="#employer" id="employer-link">Employer panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> THE INTERNSHIP PORTAL</p>
+        <h1 id="hero-title">Find your first<br> <em>big opportunity.</em></h1>
+        <p class="hero-description">Explore internships that match your interests and take the first step toward your career.</p>
+        <form class="search-form" id="search-form" role="search">
+          <label class="search-input"><svg class="icon"><use href="#icon-search"/></svg><span class="sr-only">Search by role, company or skill</span><input id="search" type="search" placeholder="Job title, company or skill"></label>
+          <button class="button button-primary" type="submit">Search</button>
+        </form>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+        <span class="spark spark-top">✦</span><span class="spark spark-right">✧</span><span class="spark spark-bottom">✦</span><span class="orbit-dot"></span>
+        <div class="art-card"><div class="art-briefcase"><svg class="icon"><use href="#icon-briefcase"/></svg></div><div class="art-line"></div><div class="art-line short"></div><div class="art-tags"><i></i><i></i></div></div>
+        <div class="art-arrow"><svg class="icon"><use href="#icon-up-right"/></svg></div>
+      </div>
+    </section>
+
+    <section class="listing-section" id="listings" aria-labelledby="section-title">
+      <div class="section-heading">
+        <div><h2 id="section-title" tabindex="-1">Explore internships</h2><p id="section-description">Find a role that fits your skills and interests.</p></div>
+        <div class="sort-control" id="sort-control"><label for="sort">Sort by</label><select id="sort"><option value="recent">Most recent</option><option value="stipend">Highest stipend</option><option value="duration">Shortest duration</option></select><svg class="icon"><use href="#icon-chevron"/></svg></div>
+      </div>
+      <div class="filter-bar" id="filters">
+        <div class="category-filters" role="group" aria-label="Internship category"></div>
+        <label class="location-control"><svg class="icon"><use href="#icon-pin"/></svg><span class="sr-only">Filter by location</span><select id="location"><option value="">All locations</option></select><svg class="icon chevron"><use href="#icon-chevron"/></svg></label>
+      </div>
+      <p id="result-count" class="result-count" role="status"></p>
+      <div class="card-grid" id="cards"></div>
+    </section>
+    <section class="employer-panel" id="employer-panel" aria-labelledby="employer-title" hidden>
+      <div class="employer-banner">
+        <div>
+          <h1 id="employer-title" tabindex="-1">Employer panel</h1>
+          <p>Post internships and review the applications they receive.</p>
+        </div>
+        <button class="button" id="post-listing" type="button"><span aria-hidden="true">＋</span> Post internship</button>
+      </div>
+      <div class="listing-section" aria-labelledby="employer-listings-title">
+        <div class="section-heading">
+          <div><h2 id="employer-listings-title">Your listings</h2><p>Listings and applications are saved in this browser for this demo.</p></div>
+        </div>
+        <p class="result-count" id="employer-count" role="status"></p>
+        <div class="employer-list" id="employer-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#browse"><span class="brand-icon"><svg class="icon"><use href="#icon-briefcase"/></svg></span>Intern<span>Lane</span></a><p>Online Internship Listing and Application Portal · IWT Project</p></div></footer>
+
+  <dialog id="listing-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <form method="dialog" class="dialog-close"><button class="icon-button" aria-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button></form>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <template id="card-template">
+    <article class="job-card">
+      <div class="card-top"><div class="company-mark" aria-hidden="true"></div><button class="icon-button save-button" type="button"><svg class="icon"><use href="#icon-bookmark"/></svg></button></div>
+      <div class="job-heading"><h3></h3><p class="company-name"></p></div>
+      <div class="job-meta"><span><svg class="icon"><use href="#icon-pin"/></svg><span class="job-location"></span></span><span><svg class="icon"><use href="#icon-clock"/></svg><span class="job-duration"></span></span></div>
+      <div class="tags"></div>
+      <div class="card-footer"><div class="stipend"><strong></strong><span> / month</span></div><button class="details-button" type="button"><span>View details</span><svg class="icon"><use href="#icon-arrow"/></svg></button></div>
+    </article>
+  </template>
+  <template id="listing-form-template">
+    <h2 id="dialog-title" tabindex="-1"></h2>
+    <form class="application-form" id="listing-form">
+      <label>Internship title<input name="title" maxlength="100" required></label>
+      <label>Company<input name="company" maxlength="100" required></label>
+      <div class="form-row">
+        <label><span id="listing-category-label">Category</span><select name="category" aria-labelledby="listing-category-label" required><option value="">Select a category</option></select></label>
+        <label>Location<input name="location" maxlength="80" placeholder="City or Remote" required></label>
+      </div>
+      <div class="form-row">
+        <label>Duration in months<input name="months" type="number" min="1" max="36" required></label>
+        <label>Monthly stipend (₹)<input name="stipend" type="number" min="0" max="1000000" required></label>
+      </div>
+      <label>Skills (comma-separated)<input name="skills" maxlength="120" placeholder="HTML, CSS, JavaScript"></label>
+      <label>About the role<textarea name="description" rows="3" maxlength="1200" required></textarea></label>
+      <label>Requirements<textarea name="requirements" rows="2" maxlength="800" required></textarea></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button button-primary" type="submit"></button></div>
+    </form>
+  </template>
+</body>
+</html>
